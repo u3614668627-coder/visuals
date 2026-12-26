@@ -33,18 +33,21 @@ public class VisualPlus implements ClientModInitializer {
 		});
 
 		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, vanilla -> (context, tickCounter) -> {
-			if (config.crosshair == Designs.Crosshair.VANILLA) vanilla.render(context, tickCounter);
+			if (config.crosshair.design == Designs.Crosshair.VANILLA) vanilla.render(context, tickCounter);
 			else CrosshairHud.render(context);
 		});
 
 		AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
 			if (world.isClient() && player == MinecraftClient.getInstance().player && !player.isSpectator()) {
-				Effects.hit(world, entity);
+				Effects.hit(world, player, entity);
 			}
 			return ActionResult.PASS;
 		});
 
-		WorldRenderEvents.AFTER_ENTITIES.register(JumpCircles::render);
+		WorldRenderEvents.AFTER_ENTITIES.register(context -> {
+			SkyRenderer.render(context);
+			JumpCircles.render(context);
+		});
 
 		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof PlayerEntityRenderer<?> playerRenderer) {

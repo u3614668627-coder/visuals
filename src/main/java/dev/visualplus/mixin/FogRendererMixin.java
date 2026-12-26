@@ -1,6 +1,7 @@
 package dev.visualplus.mixin;
 
 import dev.visualplus.Designs;
+import dev.visualplus.SkyRenderer;
 import dev.visualplus.VisualPlus;
 import net.minecraft.block.enums.CameraSubmersionType;
 import net.minecraft.client.render.Camera;
@@ -19,9 +20,9 @@ public class FogRendererMixin {
 	private void visualplus$fog(Camera camera, float tickProgress, ClientWorld world, int viewDistance,
 			float skyDarkness, CallbackInfoReturnable<Vector4f> cir) {
 		var sky = VisualPlus.config.sky;
-		if (sky == Designs.Sky.VANILLA || world.getRegistryKey() != World.OVERWORLD
+		if (sky.design == Designs.Sky.VANILLA || !sky.matchFog || world.getRegistryKey() != World.OVERWORLD
 				|| camera.getSubmersionType() != CameraSubmersionType.NONE) return;
-		int rgb = sky.horizon();
+		int rgb = SkyRenderer.fog;
 		Vector4f color = cir.getReturnValue();
 		color.set((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, color.w);
 	}
