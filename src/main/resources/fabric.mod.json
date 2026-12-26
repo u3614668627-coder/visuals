@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "visualplus",
+  "version": "${version}",
+  "name": "VisualPlus",
+  "description": "Custom sky, crosshair, jump circles, walk particles, hit particles and skin ears.",
+  "environment": "client",
+  "icon": "assets/visualplus/icon.png",
+  "entrypoints": { "client": ["dev.visualplus.VisualPlus"] },
+  "mixins": ["visualplus.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
